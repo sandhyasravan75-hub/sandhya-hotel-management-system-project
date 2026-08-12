@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav>
+    <h1>Hotel Management</h1>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/booking">Booking</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>{{ total_rooms }}</h2>
+            <p>Total Rooms</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ available_rooms }}</h2>
+            <p>Available Rooms</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ booked_rooms }}</h2>
+            <p>Booked Rooms</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ customers }}</h2>
+            <p>Customers</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

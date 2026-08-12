@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>Hotel Management</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/booking">Booking</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="container">
+
+<h1>Book a Room</h1>
+
+<form method="POST">
+
+    <input name="name"
+           placeholder="Customer Name"
+           required>
+
+    <input name="phone"
+           placeholder="Phone Number"
+           required>
+
+    <input name="email"
+           type="email"
+           placeholder="Email">
+
+    <select name="room_no" required>
+
+        <option value="">Select Room</option>
+        <option value="">ac</option>
+
+        {% for room in rooms %}
+        <option value="{{ room[1] }}">
+            Room {{ room[1] }} - {{ room[2] }} - ₹{{ room[3] }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <label>Check-in</label>
+    <input type="date" name="checkin" required>
+
+    <label>Check-out</label>
+    <input type="date" name="checkout" required>
+
+    <button>Book Room</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

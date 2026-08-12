@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rooms</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>Hotel Management</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/booking">Booking</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="container">
+
+<h1>Room Management</h1>
+
+<form method="POST">
+
+    <input name="room_no"
+           placeholder="Room Number"
+           required>
+
+    <select name="room_type">
+        <option>Single</option>
+        <option>Double</option>
+        <option>Deluxe</option>
+        <option>Suite</option>
+    </select>
+
+    <input name="price"
+           type="number"
+           placeholder="Price"
+           required>
+
+    <button>Add Room</button>
+
+</form>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Room No</th>
+    <th>Type</th>
+    <th>Price</th>
+    <th>Status</th>
+</tr>
+
+{% for room in rooms %}
+
+<tr>
+    <td>{{ room[0] }}</td>
+    <td>{{ room[1] }}</td>
+    <td>{{ room[2] }}</td>
+    <td>₹{{ room[3] }}</td>
+    <td>{{ room[4] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
